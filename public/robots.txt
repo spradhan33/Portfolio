@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Pending production domain:
+# After deploying, uncomment the line below and replace https://YOUR-DOMAIN
+# with your real hosted URL.
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml

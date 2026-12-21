@@ -1,0 +1,323 @@
+/* -------------------------------------------------------------------------- */
+/* Continuous, seamless looping animations for the 4 Process section icons.   */
+/* Start automatically on page load with no scroll, hover, or click triggers. */
+/* -------------------------------------------------------------------------- */
+
+/* ---- 01: Understand — Continuous left ↔ right magnifying glass scan ---- */
+@keyframes pi-scan-glass-loop {
+  0%,
+  100% {
+    transform: translate(-11px, 2px) rotate(-5deg);
+  }
+  25% {
+    transform: translate(-2px, -2.5px) rotate(-1deg);
+  }
+  50% {
+    transform: translate(11px, 1.5px) rotate(4deg);
+  }
+  75% {
+    transform: translate(-1px, 3px) rotate(-1deg);
+  }
+}
+
+@keyframes pi-scan-highlight-loop {
+  0%,
+  100% {
+    stroke: var(--color-muted);
+    opacity: 0.5;
+  }
+  38%,
+  62% {
+    stroke: var(--color-accent);
+    opacity: 1;
+  }
+}
+
+@keyframes pi-scan-bar-loop {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translateX(-11px);
+  }
+  50% {
+    opacity: 0.34;
+    transform: translateX(11px);
+  }
+}
+
+.pi-understand .pi-glass {
+  transform-box: view-box;
+  transform-origin: 34px 20px;
+  animation: pi-scan-glass-loop 4.2s ease-in-out infinite;
+}
+
+.pi-understand .pi-doc-focus {
+  animation: pi-scan-highlight-loop 4.2s ease-in-out infinite;
+}
+
+.pi-understand .pi-doc-sheen {
+  animation: pi-scan-bar-loop 4.2s ease-in-out infinite;
+}
+
+/* ---- 02: Explore — Sequential pulsing nodes & glowing drawn edges ---- */
+@keyframes pi-node-pulse-loop {
+  0%,
+  60%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  20% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes pi-edge-loop {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.25;
+  }
+  32%,
+  68% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0.2;
+  }
+}
+
+@keyframes pi-coral-breathe {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.38);
+  }
+}
+
+.pi-explore .pi-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pi-explore .pi-node-1 {
+  animation: pi-node-pulse-loop 3.6s ease-in-out 0s infinite;
+}
+.pi-explore .pi-node-2 {
+  animation: pi-node-pulse-loop 3.6s ease-in-out 0.45s infinite;
+}
+.pi-explore .pi-node-3 {
+  animation: pi-node-pulse-loop 3.6s ease-in-out 0.9s infinite;
+}
+.pi-explore .pi-node-4 {
+  animation: pi-node-pulse-loop 3.6s ease-in-out 1.35s infinite;
+}
+
+.pi-explore .pi-edge {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.pi-explore .pi-edge-1 {
+  animation: pi-edge-loop 3.6s ease-in-out 0s infinite;
+}
+.pi-explore .pi-edge-2 {
+  animation: pi-edge-loop 3.6s ease-in-out 0.45s infinite;
+}
+.pi-explore .pi-edge-3 {
+  animation: pi-edge-loop 3.6s ease-in-out 0.9s infinite;
+}
+.pi-explore .pi-edge-4 {
+  animation: pi-edge-loop 3.6s ease-in-out 1.35s infinite;
+}
+
+.pi-explore .pi-glow-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pi-coral-breathe 2.6s ease-in-out infinite;
+}
+
+/* ---- 03: Build — Breathing brackets & seamless typing code loop ---- */
+@keyframes pi-bracket-left-loop {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-2.5px);
+  }
+}
+
+@keyframes pi-bracket-right-loop {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2.5px);
+  }
+}
+
+@keyframes pi-code-type-1 {
+  0%,
+  8% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  24%,
+  74% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+}
+
+@keyframes pi-code-type-2 {
+  0%,
+  22% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  42%,
+  74% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+}
+
+@keyframes pi-code-type-3 {
+  0%,
+  38% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  56%,
+  74% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+}
+
+.pi-build .pi-bracket-l {
+  animation: pi-bracket-left-loop 3.4s ease-in-out infinite;
+}
+
+.pi-build .pi-bracket-r {
+  animation: pi-bracket-right-loop 3.4s ease-in-out infinite;
+}
+
+.pi-build .pi-code-stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.pi-build .pi-code-1 {
+  animation: pi-code-type-1 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.pi-build .pi-code-2 {
+  animation: pi-code-type-2 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.pi-build .pi-code-3 {
+  animation: pi-code-type-3 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ---- 04: Improve — Continuous smooth rotation & coral accent pulse ---- */
+@keyframes pi-improve-spin-loop {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pi-dot-pulse-loop {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.pi-improve .pi-loop-group {
+  transform-box: view-box;
+  transform-origin: 32px 21px;
+  animation: pi-improve-spin-loop 5.8s linear infinite;
+}
+
+.pi-improve .pi-coral-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pi-dot-pulse-loop 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ---- Reduced motion: crisp resting static icons ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pi-understand .pi-glass,
+  .pi-understand .pi-doc-focus,
+  .pi-understand .pi-doc-sheen,
+  .pi-explore .pi-node,
+  .pi-explore .pi-edge,
+  .pi-explore .pi-glow-ring,
+  .pi-build .pi-bracket-l,
+  .pi-build .pi-bracket-r,
+  .pi-build .pi-code-stroke,
+  .pi-improve .pi-loop-group,
+  .pi-improve .pi-coral-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pi-explore .pi-node,
+  .pi-build .pi-code-stroke {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .pi-explore .pi-edge {
+    opacity: 0.75 !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .pi-explore .pi-glow-ring {
+    opacity: 0.2 !important;
+  }
+
+  .pi-understand .pi-doc-sheen,
+  .pi-improve .pi-coral-pulse {
+    opacity: 0 !important;
+  }
+}

@@ -1,0 +1,86 @@
+/* -------------------------------------------------------------------------- */
+/* Subtle, seamless looping animations for official social brand SVG marks.   */
+/* -------------------------------------------------------------------------- */
+
+@keyframes sl-github-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(-4deg);
+  }
+}
+
+@keyframes sl-linkedin-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes sl-email-glide {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.6px);
+  }
+}
+
+@keyframes sl-instagram-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.04);
+  }
+}
+
+@keyframes sl-dot-glimmer {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sl-icon-github {
+  animation: sl-github-float 3.8s ease-in-out infinite;
+}
+
+.sl-icon-linkedin {
+  animation: sl-linkedin-breathe 4.2s ease-in-out 0.3s infinite;
+}
+
+.sl-icon-email {
+  animation: sl-email-glide 3.6s ease-in-out 0.6s infinite;
+}
+
+.sl-icon-instagram {
+  animation: sl-instagram-tilt 4.4s ease-in-out 0.9s infinite;
+}
+
+.sl-accent-dot {
+  animation: sl-dot-glimmer 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-icon-github,
+  .sl-icon-linkedin,
+  .sl-icon-email,
+  .sl-icon-instagram,
+  .sl-accent-dot {
+    animation: none !important;
+    transform: none !important;
+  }
+}

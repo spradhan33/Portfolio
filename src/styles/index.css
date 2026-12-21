@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* Design Tokens (Tailwind v4 @theme)                                         */
+/* Defining colors and fonts here makes utility classes like bg-paper,        */
+/* text-ink, border-border, font-serif, font-hand, and font-sans available.   */
+/* -------------------------------------------------------------------------- */
+@theme {
+  /* Color Palette */
+  --color-paper: #f6f2e9;
+  --color-ink: #1b2560;
+  --color-charcoal: #16161a;
+  --color-muted: #6c675d;
+  --color-accent: #ff5a36;
+  --color-border: #d8d0bf;
+
+  /* Typography */
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Script", cursive;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Additional CSS custom properties for the notebook grid and motion */
+:root {
+  --grid-dot-color: #d8d0bf;
+  --grid-dot-size: 1px;
+  --grid-spacing: 26px;
+  --transition-smooth: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base / Global Styles                                                       */
+/* -------------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+
+  body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Dotted notebook grid */
+    background-image: radial-gradient(
+      circle,
+      var(--grid-dot-color) var(--grid-dot-size),
+      transparent calc(var(--grid-dot-size) + 0.25px)
+    );
+    background-size: var(--grid-spacing) var(--grid-spacing);
+    background-position: 0 0;
+  }
+
+  /* Very subtle paper grain overlay (inline SVG fractal noise) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='paper-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23paper-grain)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    mix-blend-mode: multiply;
+  }
+
+  /* Highlighted text uses the fountain-pen ink color */
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Responsive editorial typography defaults */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--color-charcoal);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(1.85rem, 3.8vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.65;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reusable Component Classes                                                 */
+/* -------------------------------------------------------------------------- */
+@layer components {
+  /* Centered editorial container that scales cleanly across 390 / 1024 / 1440px */
+  .container-editorial {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Shared pill button base */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-smooth),
+      border-color var(--transition-smooth),
+      color var(--transition-smooth),
+      transform var(--transition-smooth);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Primary black pill button with white text and blue-black ink hover */
+  .btn-primary {
+    background-color: var(--color-charcoal);
+    color: #ffffff;
+    border-color: var(--color-charcoal);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    transform: translateY(-1px);
+  }
+
+  /* Secondary outlined button with blue-black ink hover */
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-charcoal);
+    border-color: var(--color-border);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
